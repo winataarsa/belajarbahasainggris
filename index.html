@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-font-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PintarInggris — Aplikasi Belajar Bahasa Inggris Lengkap</title>
+  <meta name="description" content="Aplikasi web belajar Bahasa Inggris lengkap untuk SD, SMP, SMA, dan umum: Grammar, Listening, Writing, Speaking, dan Kosakata." />
+  <meta name="author" content="winataarsa" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/modules.css" />
+</head>
+<body>
+  <!-- Tautan aksesibilitas untuk navigasi keyboard -->
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Header Aplikasi -->
+  <header class="app-header" role="banner">
+    <div class="header-left">
+      <button type="button" id="btn-menu-toggle" class="icon-btn mobile-only" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sidebar-nav">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <a href="#dashboard" class="brand" data-nav="dashboard" aria-label="PintarInggris - Beranda">
+        <span class="brand-logo" aria-hidden="true">📘</span>
+        <span class="brand-text">
+          <strong>PintarInggris</strong>
+          <small>Belajar Mandiri A1–C1</small>
+        </span>
+      </a>
+    </div>
+
+    <div class="header-center" aria-label="Ringkasan status belajar">
+      <div class="stat-pill stat-streak" title="Streak belajar harian">
+        <span aria-hidden="true">🔥</span>
+        <span id="header-streak">0</span>
+        <span class="hide-sm">Hari</span>
+      </div>
+      <div class="stat-pill stat-xp" title="Total poin XP">
+        <span aria-hidden="true">⭐</span>
+        <span id="header-xp">0</span> XP
+      </div>
+      <div class="stat-pill stat-level" title="Level belajar aktif">
+        <span id="header-level-badge">A1–A2</span>
+      </div>
+    </div>
+
+    <div class="header-right" aria-label="Pengaturan tampilan dan audio">
+      <!-- Kontrol ukuran huruf untuk aksesibilitas -->
+      <div class="font-controls" role="group" aria-label="Ukuran huruf">
+        <button type="button" class="chip-btn" data-font="small" aria-label="Perkecil huruf" title="Perkecil huruf">A-</button>
+        <button type="button" class="chip-btn active" data-font="normal" aria-label="Ukuran huruf normal" title="Ukuran huruf normal">A</button>
+        <button type="button" class="chip-btn" data-font="large" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>
+      </div>
+      <!-- Tombol tema terang/gelap -->
+      <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="Ubah mode terang atau gelap" title="Ubah mode terang/gelap">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Kerangka Utama (Sidebar + Konten) -->
+  <div class="app-shell">
+    <!-- Backdrop untuk menu mobile -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Navigasi Samping -->
+    <aside id="sidebar-nav" class="sidebar" aria-label="Navigasi utama">
+      <nav class="nav-list" role="navigation">
+        <button type="button" class="nav-item active" data-nav="dashboard">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span class="nav-label">Beranda</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="placement">
+          <span class="nav-icon" aria-hidden="true">🎯</span>
+          <span class="nav-label">Tes Penempatan</span>
+        </button>
+
+        <div class="nav-divider" role="separator">Keterampilan Utama</div>
+
+        <button type="button" class="nav-item" data-nav="grammar">
+          <span class="nav-icon" aria-hidden="true">📚</span>
+          <span class="nav-label">Grammar</span>
+          <span class="nav-meta" id="nav-meta-grammar">0/31</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="listening">
+          <span class="nav-icon" aria-hidden="true">🎧</span>
+          <span class="nav-label">Listening</span>
+          <span class="nav-meta" id="nav-meta-listening">0/30</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="writing">
+          <span class="nav-icon" aria-hidden="true">✍️</span>
+          <span class="nav-label">Writing</span>
+          <span class="nav-meta" id="nav-meta-writing">0/30</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="speaking">
+          <span class="nav-icon" aria-hidden="true">🎙️</span>
+          <span class="nav-label">Speaking</span>
+          <span class="nav-meta" id="nav-meta-speaking">0</span>
+        </button>
+
+        <div class="nav-divider" role="separator">Pendukung & Evaluasi</div>
+
+        <button type="button" class="nav-item" data-nav="vocabulary">
+          <span class="nav-icon" aria-hidden="true">🃏</span>
+          <span class="nav-label">Kosakata</span>
+          <span class="nav-meta" id="nav-meta-vocab">SRS</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="report">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          <span class="nav-label">Rapor & Nilai</span>
+        </button>
+      </nav>
+
+      <!-- Info Singkat Aksen Audio Global -->
+      <div class="sidebar-footer">
+        <div class="sidebar-accent-box">
+          <label for="global-accent-select" class="sidebar-label">Aksen Audio Default</label>
+          <select id="global-accent-select" class="form-select compact">
+            <option value="en-US">🇺🇸 Amerika (US)</option>
+            <option value="en-GB">🇬🇧 Inggris (UK)</option>
+          </select>
+        </div>
+        <div class="sidebar-tip">
+          <small>💡 Tips: Gunakan <strong>Google Chrome</strong> atau <strong>Edge</strong> agar fitur suara &amp; mikrofon berjalan optimal.</small>
+        </div>
+        <div class="sidebar-credit">
+          <small>Penyusun: <strong>winataarsa</strong></small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <main id="main-content" class="main-content" tabindex="-1" role="main">
+      <!-- Konten setiap halaman dirender secara dinamis oleh modul JS -->
+      <div id="view-root" class="view-container">
+        <div class="loading-box">Memuat aplikasi PintarInggris...</div>
+      </div>
+      <footer class="app-footer" role="contentinfo">
+        <small>📘 <strong>PintarInggris</strong> — Aplikasi Belajar Bahasa Inggris Lengkap · Penyusun: <strong>winataarsa</strong></small>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Navigasi Bawah Khusus Mobile -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi cepat mobile">
+    <button type="button" class="mobile-nav-btn active" data-nav="dashboard" aria-label="Beranda">
+      <span aria-hidden="true">🏠</span><small>Beranda</small>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="grammar" aria-label="Grammar">
+      <span aria-hidden="true">📚</span><small>Grammar</small>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="listening" aria-label="Listening">
+      <span aria-hidden="true">🎧</span><small>Listening</small>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="writing" aria-label="Writing">
+      <span aria-hidden="true">✍️</span><small>Writing</small>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="speaking" aria-label="Speaking">
+      <span aria-hidden="true">🎙️</span><small>Speaking</small>
+    </button>
+  </nav>
+
+  <!-- Wadah Notifikasi Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal Global -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Informasi</h2>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Tutup jendela">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SKRIP DATA (Dimuat berurutan agar berjalan di file:// maupun HTTP)
+       ========================================================= -->
+  <script>
+    // Inisialisasi namespace global untuk data dan modul aplikasi
+    window.AppData = {
+      grammar: [],
+      listening: [],
+      writing: [],
+      speaking: {},
+      vocabulary: [],
+      placement: []
+    };
+    window.App = {
+      modules: {}
+    };
+  </script>
+  <script src="js/data/placement-data.js"></script>
+  <script src="js/data/grammar-tenses-1.js"></script>
+  <script src="js/data/grammar-tenses-2.js"></script>
+  <script src="js/data/grammar-topics-1.js"></script>
+  <script src="js/data/grammar-topics-2.js"></script>
+  <script src="js/data/listening-data.js"></script>
+  <script src="js/data/writing-data.js"></script>
+  <script src="js/data/speaking-data.js"></script>
+  <script src="js/data/vocab-data.js"></script>
+
+  <!-- =========================================================
+       SKRIP INTI (Utilitas, Penyimpanan localStorage, Web Speech API)
+       ========================================================= -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/speech.js"></script>
+
+  <!-- =========================================================
+       SKRIP MODUL FITUR
+       ========================================================= -->
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/placement.js"></script>
+  <script src="js/modules/grammar.js"></script>
+  <script src="js/modules/listening.js"></script>
+  <script src="js/modules/writing.js"></script>
+  <script src="js/modules/speaking.js"></script>
+  <script src="js/modules/vocabulary.js"></script>
+  <script src="js/modules/report.js"></script>
+
+  <!-- Inisialisasi Aplikasi Utama -->
+  <script src="js/app.js"></script>
+</body>
+</html>

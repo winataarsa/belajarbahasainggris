@@ -1,0 +1,723 @@
+/* ==========================================================================
+   PintarInggris — Gaya Khusus Modul (modules.css)
+   Dashboard, Grammar, Listening, Writing, Speaking, Kosakata, Rapor
+   ========================================================================== */
+
+/* --- DASHBOARD --- */
+.hero-banner {
+  background: linear-gradient(135deg, #4338ca 0%, #2563eb 60%, #0891b2 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+}
+.hero-banner h1,
+.hero-banner h2,
+.hero-banner p {
+  color: #ffffff;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-greeting {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+.hero-sub {
+  opacity: 0.92;
+  margin-bottom: 0;
+}
+.hero-level-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.hero-level-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.hero-level-btn.active {
+  background: #ffffff;
+  color: #312e81;
+  border-color: #ffffff;
+}
+.hero-btn-light {
+  background: #ffffff;
+  color: #312e81;
+  border: none;
+}
+.hero-btn-light:hover {
+  background: #f1f5f9;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-card-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.stat-card-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.streak-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.streak-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.streak-dot.done {
+  background: var(--warning);
+  border-color: var(--warning);
+  color: #ffffff;
+}
+
+/* Kartu Menu Keterampilan */
+.skill-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  text-align: left;
+  width: 100%;
+}
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+.skill-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+}
+.skill-grammar .skill-card-icon { background: var(--clr-grammar-bg); color: var(--clr-grammar); }
+.skill-listening .skill-card-icon { background: var(--clr-listening-bg); color: var(--clr-listening); }
+.skill-writing .skill-card-icon { background: var(--clr-writing-bg); color: var(--clr-writing); }
+.skill-speaking .skill-card-icon { background: var(--clr-speaking-bg); color: var(--clr-speaking); }
+.skill-vocab .skill-card-icon { background: var(--clr-vocab-bg); color: var(--clr-vocab); }
+.skill-report .skill-card-icon { background: var(--clr-report-bg); color: var(--clr-report); }
+
+/* Lencana / Badge Grid */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.badge-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: center;
+  background: var(--surface-alt);
+  opacity: 0.52;
+  transition: opacity var(--transition), transform var(--transition);
+}
+.badge-item.unlocked {
+  opacity: 1;
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.badge-item-icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 6px;
+}
+.badge-item-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: block;
+}
+.badge-item-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Grafik Progres SVG */
+.chart-box {
+  width: 100%;
+  overflow-x: auto;
+}
+.skill-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.skill-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* --- GRAMMAR --- */
+.topic-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.topic-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+.topic-card.completed {
+  border-left: 5px solid var(--success);
+}
+
+.formula-box {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.formula-pattern {
+  font-family: Consolas, Monaco, 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--primary-text);
+  background: var(--primary-soft);
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin: 4px 0;
+}
+
+.example-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  margin-bottom: 8px;
+}
+.mistake-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: var(--surface-alt);
+}
+.mistake-wrong {
+  color: var(--error);
+  font-weight: 700;
+}
+.mistake-right {
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* Latihan Interaktif (MCQ, Fill, Arrange Drag & Drop, Error, Match) */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+.option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: border-color var(--transition), background var(--transition);
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--surface-alt);
+}
+.option-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.option-btn.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--text);
+}
+.option-btn.wrong {
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--text);
+}
+
+/* Susun Kata (Drag & Drop + Click) */
+.arrange-dropzone {
+  min-height: 62px;
+  padding: 12px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+  transition: border-color var(--transition), background var(--transition);
+}
+.arrange-dropzone.drag-over {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-height: 54px;
+}
+.word-chip {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  cursor: grab;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+}
+.word-chip:active {
+  cursor: grabbing;
+}
+.word-chip.in-answer {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Temukan Kesalahan */
+.error-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  margin: 14px 0;
+  align-items: center;
+}
+.segment-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+.segment-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+.segment-btn.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+.segment-btn.wrong {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+/* Cocokkan (Match) */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.match-item {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.match-item.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.match-item.paired {
+  border-color: var(--info);
+  background: var(--info-bg);
+}
+.match-item.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+.match-item.wrong {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+/* --- LISTENING --- */
+.audio-player-card {
+  background: linear-gradient(135deg, var(--clr-listening-bg), var(--surface-alt));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.sound-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+  margin-left: 6px;
+}
+.sound-wave span {
+  width: 4px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--clr-listening);
+}
+.sound-wave.playing span {
+  animation: waveBar 0.8s infinite ease-in-out alternate;
+}
+.sound-wave.playing span:nth-child(2) { animation-delay: 0.15s; }
+.sound-wave.playing span:nth-child(3) { animation-delay: 0.3s; }
+.sound-wave.playing span:nth-child(4) { animation-delay: 0.45s; }
+@keyframes waveBar {
+  from { height: 5px; }
+  to { height: 22px; }
+}
+
+.cloze-passage {
+  line-height: 2.3;
+  font-size: 1.05rem;
+  background: var(--surface-alt);
+  padding: 18px;
+  border-radius: var(--radius-sm);
+}
+.cloze-input {
+  display: inline-block;
+  width: 135px;
+  padding: 4px 8px;
+  margin: 0 4px;
+  border: 2px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  font-weight: 700;
+  text-align: center;
+}
+.cloze-input.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+.cloze-input.wrong {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+/* Tampilan Diff Kata (Dictation & Speaking) */
+.diff-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  line-height: 1.8;
+}
+.diff-word {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.diff-ok {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.diff-wrong {
+  background: var(--error-bg);
+  color: var(--error);
+  text-decoration: line-through;
+}
+.diff-miss {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px dashed var(--warning);
+}
+
+/* --- WRITING --- */
+.writing-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.editor-area {
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  min-height: 240px;
+}
+.rubric-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--surface-alt);
+}
+.rubric-scores {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.rubric-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.rubric-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* --- SPEAKING --- */
+.mic-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: none;
+  background: var(--clr-speaking);
+  color: #ffffff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition);
+}
+.mic-btn:hover {
+  transform: scale(1.06);
+}
+.mic-btn.recording {
+  animation: micPulse 1.1s infinite;
+  background: #dc2626;
+}
+@keyframes micPulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  70% { box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.target-phrase-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+}
+.target-english {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.target-ipa {
+  font-family: Consolas, monospace;
+  color: var(--primary);
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+}
+
+.roleplay-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+.chat-bubble {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.chat-bubble.ai {
+  align-self: flex-start;
+  background: var(--surface-alt);
+  border-bottom-left-radius: 4px;
+}
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  border-bottom-right-radius: 4px;
+}
+
+/* --- KOSAKATA (FLASHCARD 3D) --- */
+.flashcard-stage {
+  perspective: 1000px;
+  max-width: 540px;
+  margin: 18px auto;
+}
+.flashcard {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+  cursor: pointer;
+}
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: var(--surface-alt);
+}
+.flashcard-word {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* --- RAPOR & TABEL --- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.data-table th,
+.data-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.data-table th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: var(--surface);
+}
+.leaderboard-row.is-me {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.rank-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  .writing-layout {
+    grid-template-columns: 1fr;
+  }
+  .match-grid {
+    grid-template-columns: 1fr;
+  }
+}
